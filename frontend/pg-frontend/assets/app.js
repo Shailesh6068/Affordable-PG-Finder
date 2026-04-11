@@ -2,62 +2,22 @@ const TOKEN_KEY = 'pgfinder_token';
 const USER_KEY = 'pgfinder_user';
 const MAX_OWNER_IMAGES = 4;
 const MAX_OWNER_IMAGE_BYTES = 2 * 1024 * 1024;
-const runtimeApiOrigin = (() => {
-  const value = String(window.__PGFINDER_API_URL__ || '').trim();
-  if (!value || /^%VITE_[A-Z0-9_]+%$/i.test(value)) {
-    return '';
-  }
-
-  return value.replace(/\/+$/, '');
-})();
-let apiOriginOverride = runtimeApiOrigin;
-const API_ORIGIN_KEY = 'pgfinder_api_origin';
-
-try {
-  const savedOrigin = localStorage.getItem(API_ORIGIN_KEY);
-  if (!apiOriginOverride && savedOrigin) {
-    apiOriginOverride = savedOrigin;
-  }
-} catch (error) {
-  // Ignore storage access issues.
-}
+const apiBaseUrl = String(import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
 
 function getAppOrigin() {
   return window.location.origin;
 }
 
-function buildApiCandidates(url) {
+function resolveApiUrl(url) {
   if (!String(url).startsWith('/api/')) {
-    return [url];
+    return url;
   }
 
-  const candidates = [];
-  const addCandidate = (origin) => {
-    const normalizedOrigin = String(origin || '').trim().replace(/\/+$/, '');
-    if (!normalizedOrigin) {
-      return;
-    }
-
-    const candidateUrl = `${normalizedOrigin}${url}`;
-    if (!candidates.includes(candidateUrl)) {
-      candidates.push(candidateUrl);
-    }
-  };
-
-  addCandidate(runtimeApiOrigin);
-  addCandidate(apiOriginOverride);
-  addCandidate(window.location.origin);
-
-  const hostname = window.location.hostname;
-
-  if (hostname === 'localhost' || hostname === '127.0.0.1') {
-    const preferredPorts = ['3001', '3000', '3002', '3003'];
-    preferredPorts.forEach((port) => {
-      addCandidate(`${window.location.protocol}//${hostname}:${port}`);
-    });
+  if (apiBaseUrl) {
+    return `${apiBaseUrl}${url}`;
   }
 
-  return candidates;
+  return `${window.location.origin}${url}`;
 }
 
 function getSession() {
@@ -155,43 +115,20 @@ async function fetchJSON(url, options = {}) {
     ...options,
     headers: mergedHeaders,
   };
-  const candidates = buildApiCandidates(url);
-  let lastResponseError = null;
-  let lastNetworkError = null;
+  const requestUrl = resolveApiUrl(url);
 
-  for (const candidateUrl of candidates) {
-    try {
-      const response = await fetch(candidateUrl, requestOptions);
-      const data = await response.json().catch(() => ({ status: 'error', message: 'Invalid server response.' }));
+  try {
+    const response = await fetch(requestUrl, requestOptions);
+    const data = await response.json().catch(() => ({ status: 'error', message: 'Invalid server response.' }));
 
-      if (!response.ok) {
-        lastResponseError = new Error(data.message || 'Request failed.');
-        continue;
-      }
-
-      if (String(url).startsWith('/api/')) {
-        const matched = /^https?:\/\/[^/]+/i.exec(candidateUrl);
-        if (matched && matched[0]) {
-          apiOriginOverride = matched[0];
-          try {
-            localStorage.setItem(API_ORIGIN_KEY, apiOriginOverride);
-          } catch (error) {
-            // Ignore storage access issues.
-          }
-        }
-      }
-
-      return data;
-    } catch (error) {
-      lastNetworkError = error;
+    if (!response.ok) {
+      throw new Error(data.message || 'Request failed.');
     }
-  }
 
-  if (lastResponseError) {
-    throw lastResponseError;
+    return data;
+  } catch (error) {
+    throw new Error(error?.message || 'Failed to fetch');
   }
-
-  throw new Error(lastNetworkError?.message || 'Failed to fetch');
 }
 
 function formatCurrency(value) {
