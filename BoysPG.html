@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boys PG - PG Finder</title>
+    <link rel="stylesheet" href="style1.css"/>
+    <link rel="stylesheet" href="BoysPG.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="/assets/theme.css">
+    <script src="/assets/app.js?v=20260408c" defer></script>
+</head>
+<body data-pg-category="boys">
+    <header>
+        <div class="div">
+            <nav>
+                <div class="logo">
+                    <img src="./images/NAME OF THE WEBSITE.png" alt="PG Finder Logo" style="max-height: 45px; width: auto;"/>
+                </div>
+                <div class="navi">
+                    <a href="homepage.html">Home</a>
+                    <a href="BoysPG.html" class="active">Boys PG</a>
+                    <a href="GirlsPG.html">Girls PG</a>
+                    <a href="AboutUs.html">About</a>
+                    <a href="ContactUs.html">Contact</a>
+                    <a href="index.html" class="login-btn">Login</a>
+                </div>
+            </nav> 
+        </div>
+    </header>
+
+    <section class="boys-pg-hero">
+        <div class="hero-content">
+            <h1><i class="fas fa-home"></i> Boys PG</h1>
+            <p>Find your perfect accommodation</p>
+        </div>
+    </section>
+
+    <section class="search-filter-container">
+        <div class="search-filter-wrapper">
+            <input type="text" class="search-bar" id="searchBar" placeholder="Search by name..." onkeyup="filterPGs()">
+            <select class="filter-dropdown" id="cityFilter" onchange="filterPGs()">
+                <option value="">Filter by City</option>
+            </select>
+            <select class="filter-dropdown" id="priceFilter" onchange="filterPGs()">
+                <option value="">Filter by Price Range</option>
+                <option value="3500">Below ₹3,500</option>
+                <option value="4000">Below ₹4,000</option>
+                <option value="4500">Below ₹4,500</option>
+                <option value="5000">Below ₹5,000</option>
+                <option value="10000">Below ₹10,000</option>
+                <option value="15000">Below ₹15,000</option>
+            </select>
+            <select class="filter-dropdown" id="reviewFilter" onchange="filterPGs()">
+                <option value="">Filterby Rating</option>
+                <option value="3.0">3.0 & Above</option>
+                <option value="3.5">3.5 & Above</option>
+                <option value="4.0">4.0 & Above</option>
+                <option value="4.5">4.5 & Above</option>
+            </select>
+        </div>
+    </section>
+
+    <section class="pg-listing" id="pgListing"></section>
+
+    <footer>
+        <div class="div">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About PG Finder</h3>
+                    <p>PG Finder is your trusted platform for finding the perfect PG accommodation. We connect students with verified and comfortable PGs across Pune, Karad, and many other cities.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="homepage.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="BoysPG.html"><i class="fas fa-chevron-right"></i> Boys PG</a></li>
+                        <li><a href="GirlsPG.html"><i class="fas fa-chevron-right"></i> Girls PG</a></li>
+                        <li><a href="AboutUs.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="ContactUs.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Vidyavardhini Charitable Trust’s Abhaysinhraje Bhonsle Institute of Technology (Polytechnic) Shahunagar-Shendre</p>
+                        <p><i class="fas fa-phone"></i> +91 9322755125</p>
+                        <p><i class="fas fa-envelope"></i> pgfinder0045@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PG Finder. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/pg-listings.js?v=20260408c" defer></script>
+</body>
+</html>

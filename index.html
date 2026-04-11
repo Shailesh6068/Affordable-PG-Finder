@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - PG Finder</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet" href="/assets/theme.css">
+    <script src="/assets/app.js?v=20260408c" defer></script>
+    <style>
+        :root {
+            --auth-bg-1: #e6ecff;
+            --auth-bg-2: #f4f8ff;
+            --input-bg: #f6f8fc;
+            --input-border: #d8e0ef;
+            --text-muted: #6d7a94;
+            --brand: #315bdb;
+            --brand-2: #4f7dff;
+            --accent: #ff8c42;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', Arial, sans-serif;
+            background: radial-gradient(circle at top right, var(--auth-bg-1), var(--auth-bg-2) 60%);
+            min-height: 100vh;
+            color: #0f172a;
+        }
+
+        .auth-page {
+            max-width: 1100px;
+            margin: 130px auto 48px;
+            padding: 0 16px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .auth-tab {
+            text-decoration: none;
+            font-weight: 600;
+            color: #44506a;
+            background: #fff;
+            border: 1px solid #dae2f3;
+            border-radius: 999px;
+            padding: 10px 20px;
+            transition: 0.2s ease;
+        }
+
+        .auth-tab:hover {
+            transform: translateY(-1px);
+            border-color: #c6d4f3;
+        }
+
+        .auth-tab.active {
+            background: linear-gradient(90deg, var(--brand), var(--brand-2));
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 10px 25px rgba(49, 91, 219, 0.28);
+        }
+
+        .auth-card {
+            background: #fff;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(26, 41, 75, 0.16);
+            display: grid;
+            grid-template-columns: 1fr 1.05fr;
+            min-height: 560px;
+        }
+
+        .auth-left {
+            padding: 56px 42px;
+            color: #fff;
+            background: linear-gradient(160deg, rgba(13, 26, 56, 0.96), rgba(36, 68, 133, 0.9));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 22px;
+        }
+
+        .auth-left h1 {
+            margin: 0;
+            line-height: 1.2;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .auth-left p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 0.96rem;
+            line-height: 1.7;
+            max-width: 420px;
+        }
+
+        .feature-list {
+            margin: 10px 0 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            gap: 10px;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.92rem;
+            opacity: 0.95;
+        }
+
+        .feature-list i {
+            color: #89d1ff;
+        }
+
+        .auth-right {
+            padding: 44px 40px;
+            background: linear-gradient(180deg, #ffffff, #f7faff);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-right h2 {
+            margin: 0 0 6px;
+            color: #0f172a;
+            font-size: 1.65rem;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            margin: 0 0 24px;
+            font-size: 0.93rem;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .form-group input {
+            width: 100%;
+            border: 1px solid var(--input-border);
+            border-radius: 12px;
+            padding: 12px 13px;
+            background: var(--input-bg);
+            font-size: 0.95rem;
+            color: #0f172a;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-group input:focus {
+            border-color: #8fb0ff;
+            box-shadow: 0 0 0 4px rgba(79, 125, 255, 0.15);
+            background: #fff;
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: 0;
+            border-radius: 12px;
+            padding: 13px 14px;
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            margin-top: 6px;
+            background: linear-gradient(90deg, var(--accent), #ff7830);
+            box-shadow: 0 10px 24px rgba(255, 140, 66, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 30px rgba(255, 140, 66, 0.4);
+        }
+
+        .secondary-btn {
+            width: 100%;
+            border: 1px solid #dbe6ff;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #28406f;
+            background: #fff;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: 0.2s ease;
+        }
+
+        .secondary-btn:hover {
+            background: #f5f8ff;
+            transform: translateY(-1px);
+        }
+
+        .link {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #52607f;
+        }
+
+        .link a {
+            color: var(--brand);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 980px) {
+            .auth-card {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-left {
+                min-height: 250px;
+                padding: 34px 26px;
+            }
+
+            .auth-right {
+                padding: 32px 22px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .auth-page {
+                margin-top: 112px;
+            }
+
+            .auth-left h1 {
+                font-size: 1.6rem;
+            }
+
+            .auth-tab {
+                padding: 9px 16px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="div">
+            <nav>
+                <div class="logo">
+                    <img src="./images/NAME OF THE WEBSITE.png" alt="PG Finder Logo" style="max-height: 45px; width: auto;"/>
+                </div>
+                <div class="navi">
+                    <a href="homepage.html">Home</a>
+                    <a href="BoysPG.html">Boys PG</a>
+                    <a href="GirlsPG.html">Girls PG</a>
+                    <a href="AboutUs.html">About</a>
+                    <a href="ContactUs.html">Contact</a>
+                    <a href="index.html" class="login-btn active">Login</a>
+                </div>
+            </nav> 
+        </div>
+    </header>
+
+    <main class="auth-page">
+        <div class="auth-tabs">
+            <a href="index.html" class="auth-tab active">Login</a>
+            <a href="signup.html" class="auth-tab">Sign Up</a>
+        </div>
+
+        <section class="auth-card">
+            <div class="auth-left">
+                <h1>Welcome back to PG Finder</h1>
+                <p>Login to view dashboards, unlock contact & location links, and continue your PG search with saved context.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Access owner/student dashboard</li>
+                    <li><i class="fas fa-check-circle"></i> View location & contact details</li>
+                    <li><i class="fas fa-check-circle"></i> Faster browsing with filters</li>
+                </ul>
+            </div>
+
+            <div class="auth-right">
+                <h2>Login</h2>
+                <p class="subtitle">Enter your credentials to continue.</p>
+
+                <form id="loginForm" action="/api/login" method="post">
+                    <div class="form-group">
+                        <label for="username">Username or Email</label>
+                        <input type="text" id="username" name="username" placeholder="Enter username or email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter password" required>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Login</button>
+                    <p class="link">Don’t have an account? <a href="signup.html">Create one</a></p>
+                    <button type="button" class="secondary-btn" onclick="logout()">Logout</button>
+                </form>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

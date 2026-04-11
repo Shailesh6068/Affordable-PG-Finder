@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Dashboard - PG Finder</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style1.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    (function enforceOwnerSession() {
+      try {
+        var storedUser = JSON.parse(localStorage.getItem('pgfinder_user') || 'null');
+        if (!storedUser) {
+          window.location.replace('/index.html');
+          return;
+        }
+        if (storedUser.role && storedUser.role !== 'owner') {
+          window.location.replace('/student-dashboard.html');
+        }
+      } catch (error) {
+        window.location.replace('/index.html');
+      }
+    })();
+  </script>
+  <script src="/assets/app.js?v=20260408c" defer></script>
+</head>
+<body data-dashboard-role="owner" class="owner-dashboard-page">
+  <header>
+    <div class="div">
+      <nav>
+        <div class="logo">
+          <img src="./images/NAME OF THE WEBSITE.png" alt="PG Finder Logo">
+        </div>
+        <div class="navi">
+          <a href="homepage.html">Home</a>
+          <a href="BoysPG.html">Boys PG</a>
+          <a href="GirlsPG.html">Girls PG</a>
+          <a href="AboutUs.html">About</a>
+          <a href="ContactUs.html">Contact</a>
+          <button type="button" class="login-btn" data-logout>Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dashboard-shell">
+    <section class="dashboard-hero owner-hero">
+      <span class="dashboard-badge">PG Owner Dashboard</span>
+      <h1>Welcome back, <span data-user-name>owner</span></h1>
+      <p>Manage your listings, profile, and enquiries from one clean workspace.</p>
+      <div class="owner-section-nav">
+        <a href="#add-listing">Add PG</a>
+        <a href="#my-listings">My PGs</a>
+        <a href="#manage-profile">Profile</a>
+      </div>
+    </section>
+
+    <section class="dashboard-stats">
+      <article class="stat-card">
+        <h3>Students on platform</h3>
+        <strong data-stat="studentCount">0</strong>
+        <p>Potential leads browsing PG listings.</p>
+      </article>
+      <article class="stat-card">
+        <h3>Contact enquiries</h3>
+        <strong data-stat="contactCount">0</strong>
+        <p>Messages received from interested users.</p>
+      </article>
+      <article class="stat-card">
+        <h3>Your PG listings</h3>
+        <strong data-stat="myListingCount">0</strong>
+        <p>Total active listings created by you.</p>
+      </article>
+    </section>
+
+    <section id="add-listing" class="section-card owner-form-section">
+      <h3>Add a new PG listing</h3>
+      <p class="helper-text">Submit PG details and upload up to 4 images. Images and listing info are stored in MongoDB.</p>
+      <div class="owner-form-layout">
+        <form id="ownerListingForm" class="owner-listing-form">
+          <div class="owner-form-grid">
+            <div class="form-group">
+              <label for="pgCategory">Category</label>
+              <select id="pgCategory" name="category" required>
+                <option value="boys" selected>Boys PG</option>
+                <option value="girls">Girls PG</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pgCity">City</label>
+              <input id="pgCity" name="city" type="text" list="pgCitySuggestions" maxlength="60" placeholder="Pune" required>
+              <datalist id="pgCitySuggestions">
+                <option value="Pune"></option>
+                <option value="Karad"></option>
+              </datalist>
+            </div>
+            <div class="form-group">
+              <label for="pgName">PG Name</label>
+              <input id="pgName" name="name" type="text" maxlength="120" placeholder="Example: Om Sai Residency" required>
+            </div>
+            <div class="form-group">
+              <label for="pgPrice">Monthly Rent (INR)</label>
+              <input id="pgPrice" name="price" type="number" min="0" step="100" placeholder="6500" required>
+            </div>
+            <div class="form-group">
+              <label for="pgDeposit">Deposit (INR)</label>
+              <input id="pgDeposit" name="deposit" type="number" min="0" step="100" placeholder="10000" required>
+            </div>
+            <div class="form-group">
+              <label for="pgContact">Contact Number</label>
+              <input id="pgContact" name="contact" type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="9876543210" required>
+            </div>
+            <div class="form-group">
+              <label for="pgRating">Rating (1 to 5)</label>
+              <input id="pgRating" name="rating" type="number" min="1" max="5" step="0.1" value="4" required>
+            </div>
+            <div class="form-group full-width">
+              <label for="pgLocation">Google Maps / Location Link</label>
+              <input id="pgLocation" name="location" type="url" placeholder="https://maps.app.goo.gl/..." required>
+            </div>
+            <div class="form-group full-width">
+              <label for="pgFacilities">Facilities (comma separated)</label>
+              <input id="pgFacilities" name="facilities" type="text" placeholder="WiFi, Laundry, CCTV, Parking" required>
+            </div>
+            <div class="form-group full-width">
+              <label for="pgImages">PG Images</label>
+              <input id="pgImages" name="images" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple required>
+              <p class="helper-text">Maximum 4 images, each up to 2MB.</p>
+            </div>
+          </div>
+          <button type="submit">Add PG Listing</button>
+        </form>
+        <aside class="owner-guidelines">
+          <h4>Quick checklist</h4>
+          <ul>
+            <li>Use a clear PG name and exact location link.</li>
+            <li>Upload bright images for better student response.</li>
+            <li>Keep contact number active for faster follow-up.</li>
+            <li>Add key facilities students compare most.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="manage-profile" class="section-card owner-profile-section">
+      <h3>Manage profile</h3>
+      <p class="helper-text">Only owner accounts can access this page. Update your profile details below.</p>
+      <form id="ownerProfileForm" class="owner-profile-form">
+        <div class="owner-form-grid">
+          <div class="form-group">
+            <label for="ownerUsername">Username</label>
+            <input id="ownerUsername" name="username" type="text" maxlength="50" required>
+          </div>
+          <div class="form-group">
+            <label for="ownerEmail">Email</label>
+            <input id="ownerEmail" name="email" type="email" required>
+          </div>
+          <div class="form-group">
+            <label for="ownerNewPassword">New Password</label>
+            <input id="ownerNewPassword" name="newPassword" type="password" minlength="6" placeholder="Leave blank to keep current password">
+          </div>
+          <div class="form-group">
+            <label for="ownerConfirmPassword">Confirm New Password</label>
+            <input id="ownerConfirmPassword" name="confirmPassword" type="password" minlength="6" placeholder="Repeat new password">
+          </div>
+        </div>
+        <button type="submit" class="owner-save-btn">Save Profile Changes</button>
+      </form>
+    </section>
+
+    <section id="my-listings" class="section-card">
+      <h3>Your latest PG listings</h3>
+      <div class="owner-listings-grid" data-owner-listings>
+        <p class="empty-state">You have not added any PG listings yet.</p>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h3>Recent enquiries</h3>
+      <div data-recent-messages></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="div">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>About PG Finder</h3>
+          <p>PG Finder connects students with verified and comfortable PG accommodations.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="homepage.html">Home</a></li>
+            <li><a href="BoysPG.html">Boys PG</a></li>
+            <li><a href="GirlsPG.html">Girls PG</a></li>
+            <li><a href="ContactUs.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Contact</h3>
+          <p>Vidyavardhini Charitable Trust’s Abhaysinhraje Bhonsle Institute of Technology (Polytechnic) Shahunagar-Shendre</p>
+          <p>pgfinder0045@gmail.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 PG Finder. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

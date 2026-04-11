@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - PG Finder</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style1.css">
+  <link rel="stylesheet" href="/assets/theme.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    (function enforceStudentSession() {
+      try {
+        var storedUser = JSON.parse(localStorage.getItem('pgfinder_user') || 'null');
+        if (!storedUser) {
+          window.location.replace('/index.html');
+          return;
+        }
+        if (storedUser.role && storedUser.role !== 'student') {
+          window.location.replace('/owner-dashboard.html');
+        }
+      } catch (error) {
+        window.location.replace('/index.html');
+      }
+    })();
+  </script>
+  <script src="/assets/app.js?v=20260408c" defer></script>
+</head>
+<body data-dashboard-role="student">
+  <header>
+    <div class="div">
+      <nav>
+        <div class="logo">
+          <img src="./images/NAME OF THE WEBSITE.png" alt="PG Finder Logo">
+        </div>
+        <div class="navi">
+          <a href="homepage.html">Home</a>
+          <a href="BoysPG.html">Boys PG</a>
+          <a href="GirlsPG.html">Girls PG</a>
+          <a href="AboutUs.html">About</a>
+          <a href="ContactUs.html">Contact</a>
+          <button type="button" class="login-btn" data-logout>Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dashboard-shell">
+    <section class="dashboard-hero">
+      <span class="dashboard-badge">Student Dashboard</span>
+      <h1>Welcome, <span data-user-name>student</span></h1>
+      <p>Find the right PG faster, keep your shortlist organised, and reach owners through the contact form without leaving the platform.</p>
+    </section>
+
+    <section class="dashboard-stats">
+      <article class="stat-card">
+        <h3>Students on platform</h3>
+        <strong data-stat="studentCount">0</strong>
+        <p>Your student profile is now stored in MongoDB.</p>
+      </article>
+      <article class="stat-card">
+        <h3>Owners on platform</h3>
+        <strong data-stat="ownerCount">0</strong>
+        <p>Property owners ready to receive enquiries.</p>
+      </article>
+      <article class="stat-card">
+        <h3>Contact enquiries</h3>
+        <strong data-stat="contactCount">0</strong>
+        <p>Messages sent through the built-in contact form.</p>
+      </article>
+    </section>
+
+    <section class="cards-grid">
+      <article class="summary-card">
+        <span class="role-pill">Browse</span>
+        <h3>Explore PG listings</h3>
+        <p>Continue to the Boys PG and Girls PG pages to compare rooms, facilities, and locations.</p>
+      </article>
+      <article class="summary-card">
+        <span class="role-pill">Shortlist</span>
+        <h3>Keep your options focused</h3>
+        <p>Save the listings you like most and open them again using the website navigation.</p>
+      </article>
+      <article class="summary-card">
+        <span class="role-pill">Profile</span>
+        <h3>Your account</h3>
+        <p><strong data-user-role>Student</strong></p>
+        <p>Signed in as <span data-user-name>student</span>.</p>
+      </article>
+    </section>
+
+    <section class="section-card">
+      <h3>Recent enquiries</h3>
+      <div data-recent-messages></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="div">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>About PG Finder</h3>
+          <p>PG Finder connects students with verified and comfortable PG accommodations.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="homepage.html">Home</a></li>
+            <li><a href="BoysPG.html">Boys PG</a></li>
+            <li><a href="GirlsPG.html">Girls PG</a></li>
+            <li><a href="ContactUs.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Contact</h3>
+          <p>Vidyavardhini Charitable Trust’s Abhaysinhraje Bhonsle Institute of Technology (Polytechnic) Shahunagar-Shendre</p>
+          <p>pgfinder0045@gmail.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 PG Finder. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
