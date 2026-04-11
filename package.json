@@ -1,0 +1,11 @@
+{
+  "name": "affordable-pg-finder-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix server run dev",
+    "start": "npm --prefix server run start",
+    "dev:server": "npm --prefix server run dev",
+    "dev:frontend": "npm --prefix frontend/pg-frontend run dev",
+    "build": "npm --prefix frontend/pg-frontend run build"
+  }
+}

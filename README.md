@@ -28,6 +28,15 @@ API health endpoint: `GET /api/health`
 5. Build production bundle: `npm run build`
 6. For local preview: `npm run preview`
 
+## Workspace Shortcuts (root)
+
+From the repository root, you can run:
+
+- `npm run dev` (starts backend from `server`)
+- `npm run start` (starts backend from `server`)
+- `npm run dev:frontend` (starts Vite dev server from `frontend/pg-frontend`)
+- `npm run build` (builds frontend from `frontend/pg-frontend`)
+
 ## Render Deployment
 
 Backend service:
