@@ -226,9 +226,16 @@
 
   async function loadListings() {
     try {
-      const response = await fetch(`/api/pg-listings?category=${encodeURIComponent(category)}`);
-      const data = await response.json();
-      if (!response.ok || data.status !== 'success') {
+      const api = window.PGFinder?.fetchJSON;
+      if (typeof api !== 'function') {
+        throw new Error('App client is not loaded.');
+      }
+
+      const data = await api(`/api/pg-listings?category=${encodeURIComponent(category)}`, {
+        method: 'GET',
+      });
+
+      if (data.status !== 'success') {
         throw new Error(data.message || 'Unable to load PG listings.');
       }
 

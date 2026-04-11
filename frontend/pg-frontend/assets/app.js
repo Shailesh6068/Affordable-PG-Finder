@@ -2,12 +2,20 @@ const TOKEN_KEY = 'pgfinder_token';
 const USER_KEY = 'pgfinder_user';
 const MAX_OWNER_IMAGES = 4;
 const MAX_OWNER_IMAGE_BYTES = 2 * 1024 * 1024;
-let apiOriginOverride = '';
+const runtimeApiOrigin = (() => {
+  const value = String(window.__PGFINDER_API_URL__ || '').trim();
+  if (!value || /^%VITE_[A-Z0-9_]+%$/i.test(value)) {
+    return '';
+  }
+
+  return value.replace(/\/+$/, '');
+})();
+let apiOriginOverride = runtimeApiOrigin;
 const API_ORIGIN_KEY = 'pgfinder_api_origin';
 
 try {
   const savedOrigin = localStorage.getItem(API_ORIGIN_KEY);
-  if (savedOrigin) {
+  if (!apiOriginOverride && savedOrigin) {
     apiOriginOverride = savedOrigin;
   }
 } catch (error) {
@@ -15,7 +23,7 @@ try {
 }
 
 function getAppOrigin() {
-  return apiOriginOverride || window.location.origin;
+  return window.location.origin;
 }
 
 function buildApiCandidates(url) {
@@ -23,22 +31,29 @@ function buildApiCandidates(url) {
     return [url];
   }
 
-  const origin = window.location.origin;
   const candidates = [];
-  if (apiOriginOverride) {
-    candidates.push(`${apiOriginOverride}${url}`);
-  }
-  candidates.push(`${origin}${url}`);
+  const addCandidate = (origin) => {
+    const normalizedOrigin = String(origin || '').trim().replace(/\/+$/, '');
+    if (!normalizedOrigin) {
+      return;
+    }
+
+    const candidateUrl = `${normalizedOrigin}${url}`;
+    if (!candidates.includes(candidateUrl)) {
+      candidates.push(candidateUrl);
+    }
+  };
+
+  addCandidate(runtimeApiOrigin);
+  addCandidate(apiOriginOverride);
+  addCandidate(window.location.origin);
+
   const hostname = window.location.hostname;
 
   if (hostname === 'localhost' || hostname === '127.0.0.1') {
     const preferredPorts = ['3001', '3000', '3002', '3003'];
     preferredPorts.forEach((port) => {
-      const candidateOrigin = `${window.location.protocol}//${hostname}:${port}`;
-      const candidateUrl = `${candidateOrigin}${url}`;
-      if (!candidates.includes(candidateUrl)) {
-        candidates.push(candidateUrl);
-      }
+      addCandidate(`${window.location.protocol}//${hostname}:${port}`);
     });
   }
 

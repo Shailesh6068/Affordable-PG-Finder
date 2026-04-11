@@ -1,6 +1,6 @@
 require('dotenv').config();
 
-const path = require('path');
+const cors = require('cors');
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
@@ -9,9 +9,10 @@ const seedPgListings = require('./seed-data/pgListings');
 
 const app = express();
 const preferredPort = Number(process.env.PORT) || 3000;
-const mongoUri = process.env.MONGODB_URI;
+const mongoUri = process.env.MONGO_URI || process.env.MONGODB_URI;
 const databaseName = process.env.MONGODB_DB || 'pg_finder';
 const jwtSecret = process.env.JWT_SECRET || 'change-this-secret';
+const corsOrigin = process.env.CORS_ORIGIN || '*';
 const reconnectIntervalMs = Number(process.env.MONGO_RECONNECT_INTERVAL_MS || 10000);
 const jsonBodyLimit = process.env.JSON_BODY_LIMIT || '20mb';
 const maxListingImageCount = Number(process.env.MAX_LISTING_IMAGES || 4);
@@ -19,31 +20,48 @@ const maxListingImageBytes = Number(process.env.MAX_LISTING_IMAGE_BYTES || 2 * 1
 const allowedImageMimeTypes = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
 const mongoEnabled = Boolean(mongoUri);
 
-app.use((request, response, next) => {
-  const origin = String(request.headers.origin || '');
-  const isLocalOrigin = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
-
-  if (isLocalOrigin) {
-    response.header('Access-Control-Allow-Origin', origin);
-  } else {
-    response.header('Access-Control-Allow-Origin', '*');
+function parseCorsOrigins(value) {
+  const raw = String(value || '').trim();
+  if (!raw || raw === '*') {
+    return '*';
   }
 
-  response.header('Vary', 'Origin');
-  response.header('Access-Control-Allow-Methods', 'GET,POST,PATCH,DELETE,OPTIONS');
-  response.header('Access-Control-Allow-Headers', 'Content-Type,Authorization');
+  const origins = raw
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
 
-  if (request.method === 'OPTIONS') {
-    return response.sendStatus(204);
-  }
+  return origins.length ? origins : '*';
+}
 
-  return next();
-});
+const allowedCorsOrigins = parseCorsOrigins(corsOrigin);
+
+const corsOptions = {
+  origin(origin, callback) {
+    if (allowedCorsOrigins === '*') {
+      return callback(null, true);
+    }
+
+    // Allow requests without an Origin header (curl, health checks, server-to-server calls).
+    if (!origin) {
+      return callback(null, true);
+    }
+
+    if (allowedCorsOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(new Error('CORS policy blocked this origin.'));
+  },
+  methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 app.use(express.json({ limit: jsonBodyLimit }));
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static(__dirname));
-app.use('/assets', express.static(path.join(__dirname, 'assets')));
 
 const client = mongoEnabled
   ? new MongoClient(mongoUri, {
@@ -193,7 +211,7 @@ async function getDb() {
   }
 
   if (!mongoEnabled) {
-    const error = new Error('Database is not configured. Set MONGODB_URI in .env');
+    const error = new Error('Database is not configured. Set MONGO_URI in .env');
     error.code = 'DB_NOT_CONFIGURED';
     throw error;
   }
@@ -390,7 +408,10 @@ function normalizeListingImages(imagePayload) {
 }
 
 app.get('/', (request, response) => {
-  response.redirect('/homepage.html');
+  response.json({
+    status: 'success',
+    message: 'PG Finder API is running.',
+  });
 });
 
 app.get('/api/health', asyncHandler(async (request, response) => {
@@ -868,7 +889,7 @@ app.use((error, request, response, next) => {
     if (error && error.code === 'DB_NOT_CONFIGURED') {
       return response.status(503).json({
         status: 'error',
-        message: 'Database not configured. Set MONGODB_URI in .env and restart the server.',
+        message: 'Database not configured. Set MONGO_URI in .env and restart the server.',
       });
     }
 
@@ -909,7 +930,7 @@ async function start() {
   await listenWithRetry(preferredPort);
 
   if (!mongoEnabled) {
-    console.warn('MONGODB_URI is not set. Running in limited mode with seeded PG listings only.');
+    console.warn('MONGO_URI is not set. Running in limited mode with seeded PG listings only.');
     return;
   }
 

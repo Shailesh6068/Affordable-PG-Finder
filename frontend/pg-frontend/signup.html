@@ -3,17 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - PG Finder</title>
+    <title>Sign Up - PG Finder</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="stylesheet" href="style1.css">
     <link rel="stylesheet" href="/assets/theme.css">
-    <script src="/assets/app.js?v=20260408c" defer></script>
+    <script>window.__PGFINDER_API_URL__ = "%VITE_API_URL%";</script>
+    <script src="/assets/app.js" defer></script>
     <style>
         :root {
             --auth-bg-1: #e6ecff;
             --auth-bg-2: #f4f8ff;
+            --card-dark: #14213d;
+            --card-dark-2: #1e2f56;
             --input-bg: #f6f8fc;
             --input-border: #d8e0ef;
             --text-muted: #6d7a94;
@@ -77,7 +80,7 @@
             box-shadow: 0 20px 60px rgba(26, 41, 75, 0.16);
             display: grid;
             grid-template-columns: 1fr 1.05fr;
-            min-height: 560px;
+            min-height: 620px;
         }
 
         .auth-left {
@@ -128,9 +131,6 @@
         .auth-right {
             padding: 44px 40px;
             background: linear-gradient(180deg, #ffffff, #f7faff);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
         }
 
         .auth-right h2 {
@@ -175,6 +175,48 @@
             background: #fff;
         }
 
+        .role-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .role-card {
+            border: 1px solid #d7e2fb;
+            background: #fff;
+            border-radius: 14px;
+            padding: 12px;
+            cursor: pointer;
+            transition: 0.2s ease;
+            display: block;
+        }
+
+        .role-card:hover {
+            transform: translateY(-1px);
+            border-color: #aac0ff;
+            box-shadow: 0 8px 18px rgba(57, 89, 174, 0.12);
+        }
+
+        .role-card input {
+            margin-right: 8px;
+            transform: scale(1.05);
+            accent-color: var(--brand);
+        }
+
+        .role-card strong {
+            display: block;
+            margin: 8px 0 5px;
+            color: #1f2a44;
+            font-size: 0.92rem;
+        }
+
+        .role-card span {
+            color: #667693;
+            font-size: 0.84rem;
+            line-height: 1.4;
+            display: block;
+        }
+
         .submit-btn {
             width: 100%;
             border: 0;
@@ -193,25 +235,6 @@
         .submit-btn:hover {
             transform: translateY(-1px);
             box-shadow: 0 14px 30px rgba(255, 140, 66, 0.4);
-        }
-
-        .secondary-btn {
-            width: 100%;
-            border: 1px solid #dbe6ff;
-            border-radius: 12px;
-            padding: 12px 14px;
-            font-size: 0.92rem;
-            font-weight: 600;
-            color: #28406f;
-            background: #fff;
-            cursor: pointer;
-            margin-top: 12px;
-            transition: 0.2s ease;
-        }
-
-        .secondary-btn:hover {
-            background: #f5f8ff;
-            transform: translateY(-1px);
         }
 
         .link {
@@ -251,6 +274,10 @@
                 margin-top: 112px;
             }
 
+            .role-grid {
+                grid-template-columns: 1fr;
+            }
+
             .auth-left h1 {
                 font-size: 1.6rem;
             }
@@ -267,7 +294,7 @@
         <div class="div">
             <nav>
                 <div class="logo">
-                    <img src="./images/NAME OF THE WEBSITE.png" alt="PG Finder Logo" style="max-height: 45px; width: auto;"/>
+                    <img src="./images/NAME OF THE WEBSITE.png" alt="PG Finder Logo" style="max-height: 45px; width: auto;">
                 </div>
                 <div class="navi">
                     <a href="homepage.html">Home</a>
@@ -277,45 +304,70 @@
                     <a href="ContactUs.html">Contact</a>
                     <a href="index.html" class="login-btn active">Login</a>
                 </div>
-            </nav> 
+            </nav>
         </div>
     </header>
 
     <main class="auth-page">
         <div class="auth-tabs">
-            <a href="index.html" class="auth-tab active">Login</a>
-            <a href="signup.html" class="auth-tab">Sign Up</a>
+            <a href="index.html" class="auth-tab">Login</a>
+            <a href="signup.html" class="auth-tab active">Sign Up</a>
         </div>
 
         <section class="auth-card">
             <div class="auth-left">
-                <h1>Welcome back to PG Finder</h1>
-                <p>Login to view dashboards, unlock contact & location links, and continue your PG search with saved context.</p>
+                <h1>Create your PG Finder account</h1>
+                <p>Join students and owners on one platform. Register once to browse verified listings, compare amenities, and connect quickly.</p>
                 <ul class="feature-list">
-                    <li><i class="fas fa-check-circle"></i> Access owner/student dashboard</li>
-                    <li><i class="fas fa-check-circle"></i> View location & contact details</li>
-                    <li><i class="fas fa-check-circle"></i> Faster browsing with filters</li>
+                    <li><i class="fas fa-check-circle"></i> Search listings by price and rating</li>
+                    <li><i class="fas fa-check-circle"></i> Contact owners directly from listings</li>
+                    <li><i class="fas fa-check-circle"></i> Personal dashboard after signup</li>
                 </ul>
             </div>
 
             <div class="auth-right">
-                <h2>Login</h2>
-                <p class="subtitle">Enter your credentials to continue.</p>
+                <h2>Sign Up</h2>
+                <p class="subtitle">Fill the details below to create your account.</p>
 
-                <form id="loginForm" action="/api/login" method="post">
+                <form id="registerForm" action="/api/register" method="post">
                     <div class="form-group">
-                        <label for="username">Username or Email</label>
-                        <input type="text" id="username" name="username" placeholder="Enter username or email" required>
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Account Type</label>
+                        <div class="role-grid">
+                            <label class="role-card">
+                                <input type="radio" name="role" value="student" checked>
+                                <strong>Student</strong>
+                                <span>Find and compare PG options easily.</span>
+                            </label>
+                            <label class="role-card">
+                                <input type="radio" name="role" value="owner">
+                                <strong>PG Owner</strong>
+                                <span>List your PG and manage enquiries.</span>
+                            </label>
+                        </div>
                     </div>
 
                     <div class="form-group">
                         <label for="password">Password</label>
-                        <input type="password" id="password" name="password" placeholder="Enter password" required>
+                        <input type="password" id="password" name="password" placeholder="Create a password" required>
                     </div>
 
-                    <button type="submit" class="submit-btn">Login</button>
-                    <p class="link">Don’t have an account? <a href="signup.html">Create one</a></p>
-                    <button type="button" class="secondary-btn" onclick="logout()">Logout</button>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm Password</label>
+                        <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm your password" required>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Create Account</button>
+                    <p class="link">Already have an account? <a href="index.html">Login</a></p>
                 </form>
             </div>
         </section>

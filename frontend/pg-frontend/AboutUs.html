@@ -1,29 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Girls PG - PG Finder</title>
+    <title>About Us - PG FINDR</title>
     <link rel="stylesheet" href="style1.css"/>
-    <link rel="stylesheet" href="BoysPG.css"/>
+    <link rel="stylesheet" href="AboutUs.css"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/assets/theme.css">
-    <script src="/assets/app.js?v=20260408c" defer></script>
+    <script>window.__PGFINDER_API_URL__ = "%VITE_API_URL%";</script>
+    <script src="/assets/app.js" defer></script>
 </head>
-<body data-pg-category="girls">
+
+<body>
     <header>
         <div class="div">
             <nav>
                 <div class="logo">
-                    <img src="./images/NAME OF THE WEBSITE.png" alt="PG Finder Logo" style="max-height: 45px; width: auto;"/>
+                    <img src="./images/NAME OF THE WEBSITE1.png" alt="PG Finder Logo" style="max-height: 45px; width: auto;"/>
                 </div>
                 <div class="navi">
                     <a href="homepage.html">Home</a>
-                    <a href="BoysPG.html" >Boys PG</a>
-                    <a href="GirlsPG.html" class="active">Girls PG</a>
-                    <a href="AboutUs.html">About</a>
+                    <a href="BoysPG.html">Boys PG</a>
+                    <a href="GirlsPG.html">Girls PG</a>
+                    <a href="AboutUs.html" class="active">About</a>
                     <a href="ContactUs.html">Contact</a>
                     <a href="index.html" class="login-btn">Login</a>
                 </div>
@@ -31,39 +33,39 @@
         </div>
     </header>
 
-    <section class="boys-pg-hero">
+    <section class="about-hero">
         <div class="hero-content">
-            <h1><i class="fas fa-home"></i> Girls PG</h1>
-            <p>Find your perfect accommodation</p>
+            <h1>ABOUT PG FINDER</h1>
+            <p>Your trusted platform for finding the perfect PG accommodation. We connect students with comfortable, safe, and affordable living spaces.</p>
         </div>
     </section>
 
-    <section class="search-filter-container">
-        <div class="search-filter-wrapper">
-            <input type="text" class="search-bar" id="searchBar" placeholder="Search by name..." onkeyup="filterPGs()">
-            <select class="filter-dropdown" id="cityFilter" onchange="filterPGs()">
-                <option value="">Filter by City</option>
-            </select>
-            <select class="filter-dropdown" id="priceFilter" onchange="filterPGs()">
-                <option value="">Filter by Price Range</option>
-                <option value="3500">Below ₹3,500</option>
-                <option value="4000">Below ₹4,000</option>
-                <option value="4500">Below ₹4,500</option>
-                <option value="5000">Below ₹5,000</option>
-                <option value="10000">Below ₹10,000</option>
-                <option value="15000">Below ₹15,000</option>
-            </select>
-            <select class="filter-dropdown" id="reviewFilter" onchange="filterPGs()">
-                <option value="">Filterby Rating</option>
-                <option value="3.0">3.0 & Above</option>
-                <option value="3.5">3.5 & Above</option>
-                <option value="4.0">4.0 & Above</option>
-                <option value="4.5">4.5 & Above</option>
-            </select>
+    <section class="about-content">
+        <div class="about-grid">
+            <div class="about-card">
+                <i class="fas fa-search"></i>
+                <h3>Easy Search</h3>
+                <p>Find your perfect PG with our advanced search filters and location-based recommendations.</p>
+            </div>
+            <div class="about-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Verified Properties</h3>
+                <p>All PGs are verified for safety, quality, and amenities to ensure your comfort.</p>
+            </div>
+            <div class="about-card">
+                <i class="fas fa-handshake"></i>
+                <h3>Direct Contact</h3>
+                <p>Connect directly with PG owners and make informed decisions about your stay.</p>
+            </div>
         </div>
     </section>
 
-    <section class="pg-listing" id="pgListing"></section>
+    <section class="mission-section">
+        <div class="mission-content">
+            <h2>Our Mission</h2>
+            <p>At PG FINDER, we're committed to revolutionizing the way students find their perfect PG accommodation. Our platform combines cutting-edge technology with personalized service to make your search for the ideal living space simple, efficient, and stress-free.</p>
+        </div>
+    </section>
 
     <footer>
         <div class="div">
@@ -100,7 +102,6 @@
             </div>
         </div>
     </footer>
-
-    <script src="/assets/pg-listings.js?v=20260408c" defer></script>
 </body>
+
 </html>

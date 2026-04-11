@@ -1,50 +1,50 @@
-# PG Finder
+# Affordable PG Finder
 
-MongoDB-backed version of the PG Finder site.
+Deployment-ready split structure for Render.
 
-## Run locally
+## Project Structure
 
-1. Copy `.env.example` to `.env` and set `MONGODB_URI` and `JWT_SECRET`.
-2. Install dependencies with `npm install`.
-3. Start the app with `npm start`.
-4. Open `http://localhost:3000/homepage.html` (or whichever `PORT` is configured in `.env`).
+```
+server/                  # Node.js + Express + MongoDB API
+frontend/pg-frontend/    # Frontend (Vite build for static deployment)
+```
 
-Notes:
-- Default `PORT` is `3000`.
-- If the configured port is busy, the server automatically retries on the next port.
+## Backend Setup (server)
 
-## What changed
+1. Go to `server/`
+2. Copy `.env.example` to `.env`
+3. Set `MONGO_URI`, `JWT_SECRET`, and `CORS_ORIGIN`
+4. Install dependencies: `npm install`
+5. Start API: `npm start`
 
-- Replaced the PHP login, registration, and contact handlers with a Node.js/Express API.
-- Added MongoDB collections for users and contact enquiries.
-- Added MongoDB-backed PG listing APIs and removed hardcoded listing arrays from pages.
-- Added separate owner and student dashboards after registration and login.
-- Added owner dashboard listing management so owners can create PG entries with images stored directly in MongoDB.
+API health endpoint: `GET /api/health`
 
-## PG listings data
+## Frontend Setup (frontend/pg-frontend)
 
-- Endpoint: `GET /api/pg-listings?category=boys|girls`
-- Data source: MongoDB collection `pg_listings`
-- On first startup, sample listings are seeded automatically if the collection is empty.
+1. Go to `frontend/pg-frontend/`
+2. Copy `.env.example` to `.env`
+3. Set `VITE_API_URL` to your backend URL (local: `http://localhost:3000`)
+4. Install dependencies: `npm install`
+5. Build production bundle: `npm run build`
+6. For local preview: `npm run preview`
 
-## Owner listing management
+## Render Deployment
 
-- Owner dashboard supports creating new PG listings.
-- Endpoint: `POST /api/owner/listings` (owner auth required)
-- Endpoint: `GET /api/owner/listings` (owner auth required)
-- Images are uploaded from the browser, converted to data URLs, and stored in MongoDB under `pg_listings.images`.
-- Limits: up to 4 images per listing, up to 2MB per image.
+Backend service:
+- Root Directory: `server`
+- Build Command: `npm install`
+- Start Command: `npm start`
 
-## Always-on server
+Frontend static site:
+- Root Directory: `frontend/pg-frontend`
+- Build Command: `npm install && npm run build`
+- Publish Directory: `dist`
 
-- `npm run dev` now keeps the Node process alive even if MongoDB is temporarily unavailable.
-- Health endpoint: `GET /api/health`
-  - `status: "ok"` when MongoDB is connected
-  - `status: "degraded"` when server is up but waiting for MongoDB
-- The app retries MongoDB connection automatically every 10 seconds (configurable with `MONGO_RECONNECT_INTERVAL_MS`).
+Set these environment variables on Render:
+- Backend: `MONGO_URI`, `MONGODB_DB`, `JWT_SECRET`, `CORS_ORIGIN`, `PORT`
+- Frontend: `VITE_API_URL`
 
-### Run as persistent service (PM2)
+## Notes
 
-1. `npm run pm2:start`
-2. `npm run pm2:save`
-3. Optional startup on reboot: `npx pm2 startup`
+- `server` supports both `MONGO_URI` (preferred) and `MONGODB_URI` (legacy fallback).
+- Seed PG listings are loaded from `server/seed-data/pgListings.js`.
